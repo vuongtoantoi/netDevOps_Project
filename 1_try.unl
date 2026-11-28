@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<lab name="1_try" version="1" scripttimeout="300" lock="0">
+  <description>thử nghiệm đầu tiên</description>
+  <body>cấu hình tô pô</body>
+  <topology>
+    <nodes>
+      <node id="2" name="HCM-GW" type="dynamips" template="c7200" image="c7200-adventerprisek9-mz.152-4.S6.image" idlepc="0x62f21000" nvram="128" ram="256" console="" delay="0" icon="Router.png" config="0" left="432" top="489">
+        <slot id="1" module="PA-FE-TX"/>
+        <slot id="2" module="PA-FE-TX"/>
+        <slot id="3" module="PA-FE-TX"/>
+        <slot id="4" module="PA-FE-TX"/>
+        <interface id="0" name="fa0/0" type="ethernet" network_id="7"/>
+        <interface id="16" name="fa1/0" type="ethernet" network_id="3"/>
+        <interface id="32" name="fa2/0" type="ethernet" network_id="26"/>
+      </node>
+      <node id="3" name="HN-GW" type="dynamips" template="c7200" image="c7200-adventerprisek9-mz.152-4.S6.image" idlepc="0x62f21000" nvram="128" ram="256" console="" delay="0" icon="Router.png" config="0" left="858" top="432">
+        <slot id="1" module="PA-FE-TX"/>
+        <slot id="2" module="PA-FE-TX"/>
+        <slot id="3" module="PA-FE-TX"/>
+        <slot id="4" module="PA-FE-TX"/>
+        <interface id="0" name="fa0/0" type="ethernet" network_id="11"/>
+        <interface id="16" name="fa1/0" type="ethernet" network_id="4"/>
+        <interface id="32" name="fa2/0" type="ethernet" network_id="13"/>
+        <interface id="48" name="fa3/0" type="ethernet" network_id="14"/>
+        <interface id="64" name="fa4/0" type="ethernet" network_id="26"/>
+      </node>
+      <node id="4" name="FPT-SW" type="iol" template="iol" image="L2-ADVENTERPRISEK9-M-15.2-IRON-20151103.bin" ethernet="1" nvram="1024" ram="1024" serial="0" console="" delay="0" icon="Switch2.png" config="0" left="537" top="168">
+        <interface id="0" name="e0/0" type="ethernet" network_id="2"/>
+        <interface id="16" name="e0/1" type="ethernet" network_id="5"/>
+        <interface id="32" name="e0/2" type="ethernet" network_id="6"/>
+        <interface id="48" name="e0/3" type="ethernet" network_id="26"/>
+      </node>
+      <node id="5" name="HCM-SW" type="iol" template="iol" image="L2-ADVENTERPRISEK9-M-15.2-IRON-20151103.bin" ethernet="2" nvram="1024" ram="1024" serial="0" console="" delay="0" icon="Switch2.png" config="0" left="243" top="492">
+        <interface id="0" name="e0/0" type="ethernet" network_id="7"/>
+        <interface id="16" name="e0/1" type="ethernet" network_id="8"/>
+        <interface id="32" name="e0/2" type="ethernet" network_id="9"/>
+        <interface id="48" name="e0/3" type="ethernet" network_id="10"/>
+        <interface id="1" name="e1/0" type="ethernet" network_id="26"/>
+      </node>
+      <node id="6" name="HN-DMZ" type="iol" template="iol" image="L2-ADVENTERPRISEK9-M-15.2-IRON-20151103.bin" ethernet="1" nvram="1024" ram="1024" serial="0" console="" delay="0" icon="Switch2.png" config="0" left="1038" top="354">
+        <interface id="0" name="e0/0" type="ethernet" network_id="11"/>
+        <interface id="16" name="e0/1" type="ethernet" network_id="12"/>
+        <interface id="32" name="e0/2" type="ethernet" network_id="26"/>
+      </node>
+      <node id="7" name="OFFICE-ACC1" type="iol" template="iol" image="L2-ADVENTERPRISEK9-M-15.2-IRON-20151103.bin" ethernet="2" nvram="1024" ram="1024" serial="0" console="" delay="0" icon="Switch2.png" config="0" left="480" top="630">
+        <interface id="0" name="e0/0" type="ethernet" network_id="15"/>
+        <interface id="16" name="e0/1" type="ethernet" network_id="16"/>
+        <interface id="32" name="e0/2" type="ethernet" network_id="19"/>
+        <interface id="48" name="e0/3" type="ethernet" network_id="20"/>
+        <interface id="1" name="e1/0" type="ethernet" network_id="26"/>
+      </node>
+      <node id="8" name="OFFICE-ACC2" type="iol" template="iol" image="L2-ADVENTERPRISEK9-M-15.2-IRON-20151103.bin" ethernet="1" nvram="1024" ram="1024" serial="0" console="" delay="0" icon="Switch2.png" config="0" left="930" top="618">
+        <interface id="0" name="e0/0" type="ethernet" network_id="17"/>
+        <interface id="16" name="e0/1" type="ethernet" network_id="18"/>
+        <interface id="32" name="e0/2" type="ethernet" network_id="21"/>
+        <interface id="48" name="e0/3" type="ethernet" network_id="26"/>
+      </node>
+      <node id="9" name="HN-OFFICE" type="iol" template="iol" image="L2-ADVENTERPRISEK9-M-15.2-IRON-20151103.bin" ethernet="2" nvram="1024" ram="1024" serial="0" console="" delay="0" icon="Switch L3.png" config="0" left="720" top="591">
+        <interface id="0" name="e0/0" type="ethernet" network_id="13"/>
+        <interface id="16" name="e0/1" type="ethernet" network_id="15"/>
+        <interface id="32" name="e0/2" type="ethernet" network_id="16"/>
+        <interface id="48" name="e0/3" type="ethernet" network_id="26"/>
+        <interface id="1" name="e1/0" type="ethernet" network_id="18"/>
+        <interface id="17" name="e1/1" type="ethernet" network_id="17"/>
+        <interface id="33" name="e1/2" type="ethernet" network_id="25"/>
+      </node>
+      <node id="10" name="HN-DATACENTER" type="iol" template="iol" image="L2-ADVENTERPRISEK9-M-15.2-IRON-20151103.bin" ethernet="2" nvram="1024" ram="1024" serial="0" console="" delay="0" icon="Switch L3.png" config="0" left="1341" top="570">
+        <interface id="0" name="e0/0" type="ethernet" network_id="14"/>
+        <interface id="16" name="e0/1" type="ethernet" network_id="22"/>
+        <interface id="32" name="e0/2" type="ethernet" network_id="23"/>
+        <interface id="48" name="e0/3" type="ethernet" network_id="24"/>
+        <interface id="1" name="e1/0" type="ethernet" network_id="26"/>
+        <interface id="33" name="e1/2" type="ethernet" network_id="25"/>
+      </node>
+      <node id="11" name="IT-HN" type="vpcs" template="vpcs" image="" ethernet="1" delay="0" icon="Desktop.png" config="0" left="627" top="828">
+        <interface id="0" name="eth0" type="ethernet" network_id="20"/>
+      </node>
+      <node id="12" name="ACC-HN" type="vpcs" template="vpcs" image="" ethernet="1" delay="0" icon="Desktop.png" config="0" left="948" top="819">
+        <interface id="0" name="eth0" type="ethernet" network_id="21"/>
+      </node>
+      <node id="13" name="IT-HCM" type="vpcs" template="vpcs" image="" ethernet="1" delay="0" icon="Desktop.png" config="0" left="78" top="591">
+        <interface id="0" name="eth0" type="ethernet" network_id="8"/>
+      </node>
+      <node id="14" name="ACC-HCM" type="vpcs" template="vpcs" image="" ethernet="1" delay="0" icon="Desktop.png" config="0" left="189" top="618">
+        <interface id="0" name="eth0" type="ethernet" network_id="9"/>
+      </node>
+      <node id="15" name="Guest-HN" type="vpcs" template="vpcs" image="" ethernet="1" delay="0" icon="Laptop.png" config="0" left="483" top="834">
+        <interface id="0" name="eth0" type="ethernet" network_id="19"/>
+      </node>
+      <node id="16" name="internet-user" type="vpcs" template="vpcs" image="" ethernet="1" delay="0" icon="Laptop.png" config="0" left="912" top="72">
+        <interface id="0" name="eth0" type="ethernet" network_id="1"/>
+      </node>
+      <node id="17" name="Guest-HCM" type="vpcs" template="vpcs" image="" ethernet="1" delay="0" icon="Laptop.png" config="0" left="294" top="633">
+        <interface id="0" name="eth0" type="ethernet" network_id="10"/>
+      </node>
+      <node id="18" name="VCB" type="vpcs" template="vpcs" image="" ethernet="1" delay="0" icon="Server.png" config="0" left="1428" top="345">
+        <interface id="0" name="eth0" type="ethernet" network_id="12"/>
+      </node>
+      <node id="19" name="IN-VCB" type="vpcs" template="vpcs" image="" ethernet="1" delay="0" icon="Server.png" config="0" left="1152" top="783">
+        <interface id="0" name="eth0" type="ethernet" network_id="22"/>
+      </node>
+      <node id="20" name="FPT-VN" type="vpcs" template="vpcs" image="" ethernet="1" delay="0" icon="Server.png" config="0" left="213" top="138">
+        <interface id="0" name="eth0" type="ethernet" network_id="6"/>
+      </node>
+      <node id="21" name="DNS-FTP" type="qemu" template="linux" image="linux-ubuntu-server-22.04" console="vnc" cpu="2" cpulimit="1" ram="1024" ethernet="2" uuid="67d9f8e2-fb13-4de2-83f4-2f48ed0a41b1" firstmac="00:50:00:00:15:00" qemu_options="-machine type=pc,accel=kvm -vga std -usbdevice tablet -boot order=cd -cpu host" qemu_version="2.4.0" qemu_arch="x86_64" qemu_nic="virtio-net-pci" delay="0" icon="Server-2D-Linux-S.svg" config="0" left="324" top="18">
+        <interface id="0" name="e0" type="ethernet" network_id="5"/>
+      </node>
+      <node id="23" name="NTP-Syslog-TFTP" type="qemu" template="linux" image="linux-ubuntu-server" console="vnc" cpu="2" cpulimit="1" ram="2048" ethernet="1" uuid="e4c1a99c-30ef-4425-9f13-05194d5fea73" firstmac="00:50:00:00:17:00" qemu_options="-machine type=pc,accel=kvm -vga std -usbdevice tablet -boot order=cd -cpu host" qemu_version="2.4.0" qemu_arch="x86_64" qemu_nic="virtio-net-pci" delay="0" icon="Server-2D-Linux-S.svg" config="0" left="1461" top="786">
+        <interface id="0" name="e0" type="ethernet" network_id="24"/>
+      </node>
+      <node id="24" name="FPT-Telecom" type="dynamips" template="c7200" image="c7200-adventerprisek9-mz.152-4.S6.image" idlepc="0x62f21000" nvram="128" ram="256" console="" delay="0" icon="Router.png" config="0" left="684" top="267">
+        <slot id="1" module="PA-4E"/>
+        <slot id="2" module="PA-FE-TX"/>
+        <slot id="3" module="PA-FE-TX"/>
+        <slot id="4" module="PA-FE-TX"/>
+        <interface id="0" name="fa0/0" type="ethernet" network_id="2"/>
+        <interface id="16" name="e1/0" type="ethernet" network_id="1"/>
+        <interface id="17" name="e1/1" type="ethernet" network_id="26"/>
+        <interface id="32" name="fa2/0" type="ethernet" network_id="3"/>
+        <interface id="48" name="fa3/0" type="ethernet" network_id="4"/>
+      </node>
+      <node id="22" name="DHCP-VCB" type="qemu" template="linux" image="linux-ubuntu-server-22.04" console="vnc" cpu="2" cpulimit="0" ram="1024" ethernet="2" uuid="2288a607-4c65-438a-ad51-73da5862615a" firstmac="00:50:00:00:16:00" qemu_options="-machine type=pc,accel=kvm -vga std -usbdevice tablet -boot order=cd -cpu host" qemu_version="2.4.0" qemu_arch="x86_64" qemu_nic="virtio-net-pci" delay="0" icon="Server.png" config="0" left="1329" top="789">
+        <interface id="0" name="e0" type="ethernet" network_id="23"/>
+        <interface id="1" name="e1" type="ethernet" network_id="26"/>
+      </node>
+    </nodes>
+    <networks>
+      <network id="1" type="bridge" name="Net-FPT-Telecomiface_16" left="744" top="307" visibility="0" icon="lan.png"/>
+      <network id="2" type="bridge" name="Net-FPT-Telecomiface_0" left="744" top="307" visibility="0" icon="lan.png"/>
+      <network id="5" type="bridge" name="Net-FPT-SWiface_16" left="597" top="208" visibility="0" icon="lan.png"/>
+      <network id="6" type="bridge" name="Net-FPT-SWiface_32" left="597" top="208" visibility="0" icon="lan.png"/>
+      <network id="3" type="bridge" name="Net-FPT-Telecomiface_32" left="744" top="307" visibility="0" icon="lan.png"/>
+      <network id="4" type="bridge" name="Net-HN-GWiface_16" left="918" top="472" visibility="0" icon="lan.png"/>
+      <network id="7" type="bridge" name="Net-HCM-GWiface_0" left="498" top="478" visibility="0" icon="lan.png"/>
+      <network id="8" type="bridge" name="Net-HCM-SWiface_16" left="303" top="541" visibility="0" icon="lan.png"/>
+      <network id="9" type="bridge" name="Net-HCM-SWiface_32" left="303" top="541" visibility="0" icon="lan.png"/>
+      <network id="10" type="bridge" name="Net-HCM-SWiface_48" left="303" top="532" visibility="0" icon="lan.png"/>
+      <network id="11" type="bridge" name="Net-HN-GWiface_0" left="918" top="472" visibility="0" icon="lan.png"/>
+      <network id="12" type="bridge" name="Net-HN-DMZiface_16" left="1137" top="415" visibility="0" icon="lan.png"/>
+      <network id="13" type="bridge" name="Net-HN-GWiface_32" left="918" top="472" visibility="0" icon="lan.png"/>
+      <network id="14" type="bridge" name="Net-HN-GWiface_48" left="918" top="472" visibility="0" icon="lan.png"/>
+      <network id="15" type="bridge" name="Net-HN-OFFICEiface_16" left="783" top="613" visibility="0" icon="lan.png"/>
+      <network id="16" type="bridge" name="Net-HN-OFFICEiface_32" left="783" top="613" visibility="0" icon="lan.png"/>
+      <network id="18" type="bridge" name="Net-HN-OFFICEiface_1" left="783" top="613" visibility="0" icon="lan.png"/>
+      <network id="17" type="bridge" name="Net-HN-OFFICEiface_17" left="783" top="613" visibility="0" icon="lan.png"/>
+      <network id="19" type="bridge" name="Net-OFFICE-ACC1iface_32" left="582" top="751" visibility="0" icon="lan.png"/>
+      <network id="20" type="bridge" name="Net-OFFICE-ACC1iface_48" left="582" top="751" visibility="0" icon="lan.png"/>
+      <network id="21" type="bridge" name="Net-OFFICE-ACC2iface_32" left="996" top="757" visibility="0" icon="lan.png"/>
+      <network id="22" type="bridge" name="Net-HN-DATACENTERiface_16" left="1401" top="616" visibility="0" icon="lan.png"/>
+      <network id="24" type="bridge" name="Net-HN-DATACENTERiface_48" left="1401" top="616" visibility="0" icon="lan.png"/>
+      <network id="25" type="bridge" name="Net-HN-OFFICEiface_33" left="783" top="613" visibility="0" icon="lan.png"/>
+      <network id="26" type="pnet0" name="OOB-MNG" left="1251" top="117" visibility="1" icon="01-Cloud-Default.svg"/>
+      <network id="23" type="bridge" name="Net-DHCP-VCBiface_0" left="1389" top="829" visibility="0" icon="lan.png"/>
+    </networks>
+  </topology>
+  <objects>
+    <textobjects>
+      <textobject id="1" name="VCB PUBLIC" type="square">
+        <data>PGRpdiBpZD0iY3VzdG9tU2hhcGUxIiBjbGFzcz0iY3VzdG9tU2hhcGUgY29udGV4dC1tZW51IGp0ay1kcmFnZ2FibGUgZHJhZ3N0b3BwZWQiIGRhdGEtcGF0aD0iMSIgc3R5bGU9ImRpc3BsYXk6IGlubGluZTsgei1pbmRleDogOTk5OyBwb3NpdGlvbjogYWJzb2x1dGU7IGxlZnQ6IDkwNnB4OyB0b3A6IDMxMnB4OyB3aWR0aDogNTg0cHg7IGhlaWdodDogMTQycHg7IiB3aWR0aD0iMTIwcHgiIGhlaWdodD0iMTIwcHgiIG5hbWU9IlZDQiBQVUJMSUMiPjxzdmcgd2lkdGg9IjU4NCIgaGVpZ2h0PSIxNDIiPjxyZWN0IHdpZHRoPSI1ODQiIGhlaWdodD0iMTQyIiBmaWxsPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjEiIHN0cm9rZT0iIzAwMDAwMCIgIj0iIj48L3JlY3Q+U29ycnksIHlvdXIgYnJvd3NlciBkb2VzIG5vdCBzdXBwb3J0IGlubGluZSBTVkcuPC9zdmc+PGRpdiBjbGFzcz0idWktcmVzaXphYmxlLWhhbmRsZSB1aS1yZXNpemFibGUtZSIgc3R5bGU9InotaW5kZXg6IDkwOyBkaXNwbGF5OiBub25lOyI+PC9kaXY+PGRpdiBjbGFzcz0idWktcmVzaXphYmxlLWhhbmRsZSB1aS1yZXNpemFibGUtcyIgc3R5bGU9InotaW5kZXg6IDkwOyBkaXNwbGF5OiBub25lOyI+PC9kaXY+PGRpdiBjbGFzcz0idWktcmVzaXphYmxlLWhhbmRsZSB1aS1yZXNpemFibGUtc2UgdWktaWNvbiB1aS1pY29uLWdyaXBzbWFsbC1kaWFnb25hbC1zZSIgc3R5bGU9InotaW5kZXg6IDkwOyBkaXNwbGF5OiBub25lOyI+PC9kaXY+PC9kaXY+</data>
+      </textobject>
+      <textobject id="2" name="txt 2" type="text">
+        <data>PGRpdiBpZD0iY3VzdG9tVGV4dDIiIGNsYXNzPSJjdXN0b21TaGFwZSBjdXN0b21UZXh0IGNvbnRleHQtbWVudSB1aS1yZXNpemFibGUganRrLWRyYWdnYWJsZSBkcmFnc3RvcHBlZCIgZGF0YS1wYXRoPSIyIiBzdHlsZT0iZGlzcGxheTogaW5saW5lOyBwb3NpdGlvbjogYWJzb2x1dGU7IGxlZnQ6IDE0MTZweDsgdG9wOiAzMTVweDsgY3Vyc29yOiBtb3ZlOyB6LWluZGV4OiAxMDAxOyI+PHAgYWxpZ249ImNlbnRlciIgc3R5bGU9InZlcnRpY2FsLWFsaWduOnRvcDtjb2xvcjojMDAwMDAwO2JhY2tncm91bmQtY29sb3I6I2ZmZmZmZjtmb250LXNpemU6MTJweDtmb250LXdlaWdodDogbm9ybWFsOyI+VkNCIFBVQkxJQyAgICAgICAgPC9wPjxkaXYgY2xhc3M9InVpLXJlc2l6YWJsZS1oYW5kbGUgdWktcmVzaXphYmxlLWUiIHN0eWxlPSJ6LWluZGV4OiA5MDsiPjwvZGl2PjxkaXYgY2xhc3M9InVpLXJlc2l6YWJsZS1oYW5kbGUgdWktcmVzaXphYmxlLXMiIHN0eWxlPSJ6LWluZGV4OiA5MDsiPjwvZGl2PjxkaXYgY2xhc3M9InVpLXJlc2l6YWJsZS1oYW5kbGUgdWktcmVzaXphYmxlLXNlIHVpLWljb24gdWktaWNvbi1ncmlwc21hbGwtZGlhZ29uYWwtc2UiIHN0eWxlPSJ6LWluZGV4OiA5MDsiPjwvZGl2PjwvZGl2Pg==</data>
+      </textobject>
+      <textobject id="3" name="square3" type="square">
+        <data>PGRpdiBpZD0iY3VzdG9tU2hhcGUzIiBjbGFzcz0iY3VzdG9tU2hhcGUgY29udGV4dC1tZW51IGp0ay1kcmFnZ2FibGUgdWktc2VsZWN0ZWUgdWktcmVzaXphYmxlIGRyYWdzdG9wcGVkIiBkYXRhLXBhdGg9IjMiIHN0eWxlPSJkaXNwbGF5OiBpbmxpbmU7IHotaW5kZXg6IDk5OTsgcG9zaXRpb246IGFic29sdXRlOyBsZWZ0OiAxMTM3cHg7IHRvcDogNTk0cHg7IGhlaWdodDogMzI4cHg7IHdpZHRoOiA0ODNweDsiIHdpZHRoPSIxMjBweCIgaGVpZ2h0PSIxMjBweCIgbmFtZT0ic3F1YXJlMyI+PHN2ZyB3aWR0aD0iNDc5IiBoZWlnaHQ9IjMyOCI+PHJlY3Qgd2lkdGg9IjQ3OSIgaGVpZ2h0PSIzMjgiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlPSIjMDAwMDAwIiAiPSIiPjwvcmVjdD5Tb3JyeSwgeW91ciBicm93c2VyIGRvZXMgbm90IHN1cHBvcnQgaW5saW5lIFNWRy48L3N2Zz48ZGl2IGNsYXNzPSJ1aS1yZXNpemFibGUtaGFuZGxlIHVpLXJlc2l6YWJsZS1lIiBzdHlsZT0iei1pbmRleDogOTA7IGRpc3BsYXk6IGJsb2NrOyI+PC9kaXY+PGRpdiBjbGFzcz0idWktcmVzaXphYmxlLWhhbmRsZSB1aS1yZXNpemFibGUtcyIgc3R5bGU9InotaW5kZXg6IDkwOyBkaXNwbGF5OiBibG9jazsiPjwvZGl2PjxkaXYgY2xhc3M9InVpLXJlc2l6YWJsZS1oYW5kbGUgdWktcmVzaXphYmxlLXNlIHVpLWljb24gdWktaWNvbi1ncmlwc21hbGwtZGlhZ29uYWwtc2UiIHN0eWxlPSJ6LWluZGV4OiA5MDsgZGlzcGxheTogYmxvY2s7Ij48L2Rpdj48L2Rpdj4=</data>
+      </textobject>
+      <textobject id="4" name="txt 4" type="text">
+        <data>PGRpdiBpZD0iY3VzdG9tVGV4dDQiIGNsYXNzPSJjdXN0b21TaGFwZSBjdXN0b21UZXh0IGNvbnRleHQtbWVudSB1aS1yZXNpemFibGUganRrLWRyYWdnYWJsZSBkcmFnc3RvcHBlZCIgZGF0YS1wYXRoPSI0IiBzdHlsZT0iZGlzcGxheTogaW5saW5lOyBwb3NpdGlvbjogYWJzb2x1dGU7IGxlZnQ6IDE0ODJweDsgdG9wOiA4OTRweDsgY3Vyc29yOiBtb3ZlOyB6LWluZGV4OiAxMDAxOyI+PHAgYWxpZ249ImNlbnRlciIgc3R5bGU9InZlcnRpY2FsLWFsaWduOnRvcDtjb2xvcjojMDAwMDAwO2JhY2tncm91bmQtY29sb3I6I2ZmZmZmZjtmb250LXNpemU6MTJweDtmb250LXdlaWdodDogbm9ybWFsOyI+VkNCIERBVEEgQ0VOVEVSICAgICAgICA8L3A+PGRpdiBjbGFzcz0idWktcmVzaXphYmxlLWhhbmRsZSB1aS1yZXNpemFibGUtZSIgc3R5bGU9InotaW5kZXg6IDkwOyI+PC9kaXY+PGRpdiBjbGFzcz0idWktcmVzaXphYmxlLWhhbmRsZSB1aS1yZXNpemFibGUtcyIgc3R5bGU9InotaW5kZXg6IDkwOyI+PC9kaXY+PGRpdiBjbGFzcz0idWktcmVzaXphYmxlLWhhbmRsZSB1aS1yZXNpemFibGUtc2UgdWktaWNvbiB1aS1pY29uLWdyaXBzbWFsbC1kaWFnb25hbC1zZSIgc3R5bGU9InotaW5kZXg6IDkwOyI+PC9kaXY+PC9kaXY+</data>
+      </textobject>
+      <textobject id="5" name="square5" type="square">
+        <data>PGRpdiBpZD0iY3VzdG9tU2hhcGU1IiBjbGFzcz0iY3VzdG9tU2hhcGUgY29udGV4dC1tZW51IHVpLXJlc2l6YWJsZSBqdGstZHJhZ2dhYmxlIGRyYWdzdG9wcGVkIiBkYXRhLXBhdGg9IjUiIHN0eWxlPSJkaXNwbGF5OiBpbmxpbmU7IHotaW5kZXg6IDk5OTsgcG9zaXRpb246IGFic29sdXRlOyBsZWZ0OiA0NjhweDsgdG9wOiA1OTdweDsgd2lkdGg6IDU1MnB4OyBoZWlnaHQ6IDMzNXB4OyIgd2lkdGg9IjEyMHB4IiBoZWlnaHQ9IjEyMHB4IiBuYW1lPSJzcXVhcmU1Ij48c3ZnIHdpZHRoPSI1NTIiIGhlaWdodD0iMzM1Ij48cmVjdCB3aWR0aD0iNTUyIiBoZWlnaHQ9IjMzNSIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2U9IiMwMDAwMDAiICI9IiI+PC9yZWN0PlNvcnJ5LCB5b3VyIGJyb3dzZXIgZG9lcyBub3Qgc3VwcG9ydCBpbmxpbmUgU1ZHLjwvc3ZnPjxkaXYgY2xhc3M9InVpLXJlc2l6YWJsZS1oYW5kbGUgdWktcmVzaXphYmxlLWUiIHN0eWxlPSJ6LWluZGV4OiA5MDsgZGlzcGxheTogYmxvY2s7Ij48L2Rpdj48ZGl2IGNsYXNzPSJ1aS1yZXNpemFibGUtaGFuZGxlIHVpLXJlc2l6YWJsZS1zIiBzdHlsZT0iei1pbmRleDogOTA7IGRpc3BsYXk6IGJsb2NrOyI+PC9kaXY+PGRpdiBjbGFzcz0idWktcmVzaXphYmxlLWhhbmRsZSB1aS1yZXNpemFibGUtc2UgdWktaWNvbiB1aS1pY29uLWdyaXBzbWFsbC1kaWFnb25hbC1zZSIgc3R5bGU9InotaW5kZXg6IDkwOyBkaXNwbGF5OiBibG9jazsiPjwvZGl2PjwvZGl2Pg==</data>
+      </textobject>
+      <textobject id="6" name="txt 6" type="text">
+        <data>PGRpdiBpZD0iY3VzdG9tVGV4dDYiIGNsYXNzPSJjdXN0b21TaGFwZSBjdXN0b21UZXh0IGNvbnRleHQtbWVudSB1aS1yZXNpemFibGUganRrLWRyYWdnYWJsZSBkcmFnc3RvcHBlZCIgZGF0YS1wYXRoPSI2IiBzdHlsZT0iZGlzcGxheTogaW5saW5lOyBwb3NpdGlvbjogYWJzb2x1dGU7IGxlZnQ6IDQ3NHB4OyB0b3A6IDYwMHB4OyBjdXJzb3I6IG1vdmU7IHotaW5kZXg6IDEwMDE7IGhlaWdodDogMjcuMTI1cHg7IHdpZHRoOiA4N3B4OyI+PHAgYWxpZ249ImNlbnRlciIgc3R5bGU9InZlcnRpY2FsLWFsaWduOiB0b3A7IGNvbG9yOiByZ2IoMCwgMCwgMCk7IGJhY2tncm91bmQtY29sb3I6IHJnYigyNTUsIDI1NSwgMjU1KTsgZm9udC1zaXplOiAxMy41NjI1cHg7IGZvbnQtd2VpZ2h0OiBub3JtYWw7Ij5WQ0IgT0ZGSUNFICAgICAgICA8L3A+PGRpdiBjbGFzcz0idWktcmVzaXphYmxlLWhhbmRsZSB1aS1yZXNpemFibGUtZSIgc3R5bGU9InotaW5kZXg6IDkwOyI+PC9kaXY+PGRpdiBjbGFzcz0idWktcmVzaXphYmxlLWhhbmRsZSB1aS1yZXNpemFibGUtcyIgc3R5bGU9InotaW5kZXg6IDkwOyI+PC9kaXY+PGRpdiBjbGFzcz0idWktcmVzaXphYmxlLWhhbmRsZSB1aS1yZXNpemFibGUtc2UgdWktaWNvbiB1aS1pY29uLWdyaXBzbWFsbC1kaWFnb25hbC1zZSIgc3R5bGU9InotaW5kZXg6IDkwOyI+PC9kaXY+PC9kaXY+</data>
+      </textobject>
+      <textobject id="7" name="square7" type="square">
+        <data>PGRpdiBpZD0iY3VzdG9tU2hhcGU3IiBjbGFzcz0iY3VzdG9tU2hhcGUgY29udGV4dC1tZW51IGp0ay1kcmFnZ2FibGUgdWktcmVzaXphYmxlIGRyYWdzdG9wcGVkIiBkYXRhLXBhdGg9IjciIHN0eWxlPSJkaXNwbGF5OiBpbmxpbmU7IHotaW5kZXg6IDk5OTsgcG9zaXRpb246IGFic29sdXRlOyBsZWZ0OiAxMzhweDsgdG9wOiAtM3B4OyB3aWR0aDogNTgwcHg7IGhlaWdodDogMjkzcHg7IiB3aWR0aD0iMTIwcHgiIGhlaWdodD0iMTIwcHgiIG5hbWU9InNxdWFyZTciPjxzdmcgd2lkdGg9IjU4MCIgaGVpZ2h0PSIyOTMiPjxyZWN0IHdpZHRoPSI1ODAiIGhlaWdodD0iMjkzIiBmaWxsPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZT0iIzAwMDAwMCIgIj0iIj48L3JlY3Q+U29ycnksIHlvdXIgYnJvd3NlciBkb2VzIG5vdCBzdXBwb3J0IGlubGluZSBTVkcuPC9zdmc+PGRpdiBjbGFzcz0idWktcmVzaXphYmxlLWhhbmRsZSB1aS1yZXNpemFibGUtZSIgc3R5bGU9InotaW5kZXg6IDkwOyBkaXNwbGF5OiBibG9jazsiPjwvZGl2PjxkaXYgY2xhc3M9InVpLXJlc2l6YWJsZS1oYW5kbGUgdWktcmVzaXphYmxlLXMiIHN0eWxlPSJ6LWluZGV4OiA5MDsgZGlzcGxheTogYmxvY2s7Ij48L2Rpdj48ZGl2IGNsYXNzPSJ1aS1yZXNpemFibGUtaGFuZGxlIHVpLXJlc2l6YWJsZS1zZSB1aS1pY29uIHVpLWljb24tZ3JpcHNtYWxsLWRpYWdvbmFsLXNlIiBzdHlsZT0iei1pbmRleDogOTA7IGRpc3BsYXk6IGJsb2NrOyI+PC9kaXY+PC9kaXY+</data>
+      </textobject>
+      <textobject id="8" name="square7" type="square">
+        <data>PGRpdiBpZD0iY3VzdG9tU2hhcGU4IiBjbGFzcz0iY3VzdG9tU2hhcGUgY29udGV4dC1tZW51IGp0ay1kcmFnZ2FibGUgdWktcmVzaXphYmxlIGRyYWdzdG9wcGVkIiBkYXRhLXBhdGg9IjgiIHN0eWxlPSJkaXNwbGF5OiBpbmxpbmU7IHotaW5kZXg6IDk5OTsgcG9zaXRpb246IGFic29sdXRlOyBsZWZ0OiAtM3B4OyB0b3A6IDQ0NHB4OyB3aWR0aDogNDU5cHg7IGhlaWdodDogMzAxcHg7IiB3aWR0aD0iMTIwcHgiIGhlaWdodD0iMTIwcHgiIG5hbWU9InNxdWFyZTciPjxzdmcgd2lkdGg9IjQ1OSIgaGVpZ2h0PSIyOTciPjxyZWN0IHdpZHRoPSI0NTkiIGhlaWdodD0iMjk3IiBmaWxsPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZT0iIzAwMDAwMCIgIj0iIj48L3JlY3Q+U29ycnksIHlvdXIgYnJvd3NlciBkb2VzIG5vdCBzdXBwb3J0IGlubGluZSBTVkcuPC9zdmc+PGRpdiBjbGFzcz0idWktcmVzaXphYmxlLWhhbmRsZSB1aS1yZXNpemFibGUtZSIgc3R5bGU9InotaW5kZXg6IDkwOyI+PC9kaXY+PGRpdiBjbGFzcz0idWktcmVzaXphYmxlLWhhbmRsZSB1aS1yZXNpemFibGUtcyIgc3R5bGU9InotaW5kZXg6IDkwOyI+PC9kaXY+PGRpdiBjbGFzcz0idWktcmVzaXphYmxlLWhhbmRsZSB1aS1yZXNpemFibGUtc2UgdWktaWNvbiB1aS1pY29uLWdyaXBzbWFsbC1kaWFnb25hbC1zZSIgc3R5bGU9InotaW5kZXg6IDkwOyI+PC9kaXY+PC9kaXY+</data>
+      </textobject>
+      <textobject id="9" name="txt 9" type="text">
+        <data>PGRpdiBpZD0iY3VzdG9tVGV4dDkiIGNsYXNzPSJjdXN0b21TaGFwZSBjdXN0b21UZXh0IGNvbnRleHQtbWVudSB1aS1yZXNpemFibGUganRrLWRyYWdnYWJsZSBkcmFnc3RvcHBlZCIgZGF0YS1wYXRoPSI5IiBzdHlsZT0iZGlzcGxheTogaW5saW5lOyBwb3NpdGlvbjogYWJzb2x1dGU7IGxlZnQ6IDNweDsgdG9wOiA0NTBweDsgY3Vyc29yOiBtb3ZlOyB6LWluZGV4OiAxMDAxOyI+PHAgYWxpZ249ImNlbnRlciIgc3R5bGU9InZlcnRpY2FsLWFsaWduOnRvcDtjb2xvcjojMDAwMDAwO2JhY2tncm91bmQtY29sb3I6I2ZmZmZmZjtmb250LXNpemU6MTJweDtmb250LXdlaWdodDogbm9ybWFsOyI+VkNCIEhDTSAgICAgICAgPC9wPjxkaXYgY2xhc3M9InVpLXJlc2l6YWJsZS1oYW5kbGUgdWktcmVzaXphYmxlLWUiIHN0eWxlPSJ6LWluZGV4OiA5MDsiPjwvZGl2PjxkaXYgY2xhc3M9InVpLXJlc2l6YWJsZS1oYW5kbGUgdWktcmVzaXphYmxlLXMiIHN0eWxlPSJ6LWluZGV4OiA5MDsiPjwvZGl2PjxkaXYgY2xhc3M9InVpLXJlc2l6YWJsZS1oYW5kbGUgdWktcmVzaXphYmxlLXNlIHVpLWljb24gdWktaWNvbi1ncmlwc21hbGwtZGlhZ29uYWwtc2UiIHN0eWxlPSJ6LWluZGV4OiA5MDsiPjwvZGl2PjwvZGl2Pg==</data>
+      </textobject>
+      <textobject id="10" name="txt 10" type="text">
+        <data>PGRpdiBpZD0iY3VzdG9tVGV4dDEwIiBjbGFzcz0iY3VzdG9tU2hhcGUgY3VzdG9tVGV4dCBjb250ZXh0LW1lbnUgdWktcmVzaXphYmxlIGp0ay1kcmFnZ2FibGUgZHJhZ3N0b3BwZWQiIGRhdGEtcGF0aD0iMTAiIHN0eWxlPSJkaXNwbGF5OiBpbmxpbmU7IHBvc2l0aW9uOiBhYnNvbHV0ZTsgbGVmdDogMTQ0cHg7IHRvcDogMHB4OyBjdXJzb3I6IG1vdmU7IHotaW5kZXg6IDEwMDE7Ij48cCBhbGlnbj0iY2VudGVyIiBzdHlsZT0idmVydGljYWwtYWxpZ246dG9wO2NvbG9yOiMwMDAwMDA7YmFja2dyb3VuZC1jb2xvcjojZmZmZmZmO2ZvbnQtc2l6ZToxMnB4O2ZvbnQtd2VpZ2h0OiBub3JtYWw7Ij5GUFQgTEFOICAgICAgICA8L3A+PGRpdiBjbGFzcz0idWktcmVzaXphYmxlLWhhbmRsZSB1aS1yZXNpemFibGUtZSIgc3R5bGU9InotaW5kZXg6IDkwOyI+PC9kaXY+PGRpdiBjbGFzcz0idWktcmVzaXphYmxlLWhhbmRsZSB1aS1yZXNpemFibGUtcyIgc3R5bGU9InotaW5kZXg6IDkwOyI+PC9kaXY+PGRpdiBjbGFzcz0idWktcmVzaXphYmxlLWhhbmRsZSB1aS1yZXNpemFibGUtc2UgdWktaWNvbiB1aS1pY29uLWdyaXBzbWFsbC1kaWFnb25hbC1zZSIgc3R5bGU9InotaW5kZXg6IDkwOyI+PC9kaXY+PC9kaXY+</data>
+      </textobject>
+      <textobject id="11" name="square11" type="square">
+        <data>PGRpdiBpZD0iY3VzdG9tU2hhcGUxMSIgY2xhc3M9ImN1c3RvbVNoYXBlIGNvbnRleHQtbWVudSB1aS1yZXNpemFibGUganRrLWRyYWdnYWJsZSBkcmFnc3RvcHBlZCIgZGF0YS1wYXRoPSIxMSIgc3R5bGU9ImRpc3BsYXk6IGlubGluZTsgei1pbmRleDogOTk5OyBwb3NpdGlvbjogYWJzb2x1dGU7IGxlZnQ6IDExNzNweDsgdG9wOiAyN3B4OyB3aWR0aDogMjAxcHg7IGhlaWdodDogMjIxcHg7IiB3aWR0aD0iMTIwcHgiIGhlaWdodD0iMTIwcHgiIG5hbWU9InNxdWFyZTExIj48c3ZnIHdpZHRoPSIyMDEiIGhlaWdodD0iMjIxIj48cmVjdCB3aWR0aD0iMjAxIiBoZWlnaHQ9IjIyMSIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2U9IiMwMDAwMDAiICI9IiI+PC9yZWN0PlNvcnJ5LCB5b3VyIGJyb3dzZXIgZG9lcyBub3Qgc3VwcG9ydCBpbmxpbmUgU1ZHLjwvc3ZnPjxkaXYgY2xhc3M9InVpLXJlc2l6YWJsZS1oYW5kbGUgdWktcmVzaXphYmxlLWUiIHN0eWxlPSJ6LWluZGV4OiA5MDsgZGlzcGxheTogYmxvY2s7Ij48L2Rpdj48ZGl2IGNsYXNzPSJ1aS1yZXNpemFibGUtaGFuZGxlIHVpLXJlc2l6YWJsZS1zIiBzdHlsZT0iei1pbmRleDogOTA7IGRpc3BsYXk6IGJsb2NrOyI+PC9kaXY+PGRpdiBjbGFzcz0idWktcmVzaXphYmxlLWhhbmRsZSB1aS1yZXNpemFibGUtc2UgdWktaWNvbiB1aS1pY29uLWdyaXBzbWFsbC1kaWFnb25hbC1zZSIgc3R5bGU9InotaW5kZXg6IDkwOyBkaXNwbGF5OiBibG9jazsiPjwvZGl2PjwvZGl2Pg==</data>
+      </textobject>
+      <textobject id="12" name="txt 12" type="text">
+        <data>PGRpdiBpZD0iY3VzdG9tVGV4dDEyIiBjbGFzcz0iY3VzdG9tU2hhcGUgY3VzdG9tVGV4dCBjb250ZXh0LW1lbnUgdWktcmVzaXphYmxlIGp0ay1kcmFnZ2FibGUgZHJhZ3N0b3BwZWQiIGRhdGEtcGF0aD0iMTIiIHN0eWxlPSJkaXNwbGF5OiBpbmxpbmU7IHBvc2l0aW9uOiBhYnNvbHV0ZTsgbGVmdDogMTI2M3B4OyB0b3A6IDMzcHg7IGN1cnNvcjogbW92ZTsgei1pbmRleDogMTAwMTsiPjxwIGFsaWduPSJjZW50ZXIiIHN0eWxlPSJ2ZXJ0aWNhbC1hbGlnbjp0b3A7Y29sb3I6IzAwMDAwMDtiYWNrZ3JvdW5kLWNvbG9yOiNmZmZmZmY7Zm9udC1zaXplOjEycHg7Zm9udC13ZWlnaHQ6IG5vcm1hbDsiPk1hbmFnZW1lbnQtUGxhbmUgICAgICAgIDwvcD48ZGl2IGNsYXNzPSJ1aS1yZXNpemFibGUtaGFuZGxlIHVpLXJlc2l6YWJsZS1lIiBzdHlsZT0iei1pbmRleDogOTA7Ij48L2Rpdj48ZGl2IGNsYXNzPSJ1aS1yZXNpemFibGUtaGFuZGxlIHVpLXJlc2l6YWJsZS1zIiBzdHlsZT0iei1pbmRleDogOTA7Ij48L2Rpdj48ZGl2IGNsYXNzPSJ1aS1yZXNpemFibGUtaGFuZGxlIHVpLXJlc2l6YWJsZS1zZSB1aS1pY29uIHVpLWljb24tZ3JpcHNtYWxsLWRpYWdvbmFsLXNlIiBzdHlsZT0iei1pbmRleDogOTA7Ij48L2Rpdj48L2Rpdj4=</data>
+      </textobject>
+    </textobjects>
+  </objects>
+</lab>
